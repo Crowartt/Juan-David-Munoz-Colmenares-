@@ -1,0 +1,90 @@
+Program.cs
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Crear los cinco productos
+        NodoProducto nodo1 = new NodoProducto(101, "Teclado", 45000m, 5);
+        NodoProducto nodo2 = new NodoProducto(102, "Mouse", 25000m, 10);
+        NodoProducto nodo3 = new NodoProducto(103, "Monitor", 550000m, 3);
+        NodoProducto nodo4 = new NodoProducto(104, "Audifonos", 80000m, 4);
+        NodoProducto nodo5 = new NodoProducto(105, "Memoria USB", 30000m, 8);
+
+        // Conectar los nodos
+        nodo1.Siguiente = nodo2;
+        nodo2.Siguiente = nodo3;
+        nodo3.Siguiente = nodo4;
+        nodo4.Siguiente = nodo5;
+
+        // Cabeza apunta al primer nodo
+        NodoProducto cabeza = nodo1;
+
+        NodoProducto? actual = cabeza;
+        NodoProducto mayorPrecio = cabeza;
+
+        decimal totalInventario = 0;
+
+        Console.WriteLine("===== INVENTARIO DE PRODUCTOS =====");
+
+        // Recorrer los cinco nodos
+        while (actual != null)
+        {
+            Console.WriteLine("----------------------------");
+            Console.WriteLine("Codigo: " + actual.Codigo);
+            Console.WriteLine("Nombre: " + actual.Nombre);
+            Console.WriteLine("Precio: $" + actual.Precio);
+            Console.WriteLine("Cantidad: " + actual.Cantidad);
+
+            totalInventario += actual.Precio * actual.Cantidad;
+
+            if (actual.Precio > mayorPrecio.Precio)
+            {
+                mayorPrecio = actual;
+            }
+
+            actual = actual.Siguiente;
+        }
+
+        Console.WriteLine("----------------------------");
+        Console.WriteLine("VALOR TOTAL DEL INVENTARIO: $" + totalInventario);
+
+        Console.WriteLine("PRODUCTO MAS COSTOSO: " +
+                          mayorPrecio.Nombre);
+
+        Console.WriteLine("Precio: $" + mayorPrecio.Precio);
+
+        // Agregar el sexto producto
+        NodoProducto nodo6 = new NodoProducto(106, "Parlantes", 120000m, 6);
+
+        nodo5.Siguiente = nodo6;
+
+        // Recorrer nuevamente los seis nodos
+        actual = cabeza;
+
+        Console.WriteLine("\n===== INVENTARIO ACTUALIZADO =====");
+        
+        decimal totalActualizado = 0;
+
+        while (actual != null)
+        {
+            Console.WriteLine(
+                actual.Codigo + " - " +
+                actual.Nombre + " - $" +
+                actual.Precio + " - Cantidad: " +
+                actual.Cantidad
+            );
+
+            totalActualizado += actual.Precio * actual.Cantidad;
+
+            actual = actual.Siguiente;
+            
+        }
+
+        Console.WriteLine("\nNuevo total del inventario: $" + totalActualizado);
+
+        Console.WriteLine("\nSe agrego correctamente el sexto producto.");
+    }
+}
